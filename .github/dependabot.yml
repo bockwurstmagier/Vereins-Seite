@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
+    # Security updates remain enabled; regular version update PRs are disabled.
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "huja-security"
