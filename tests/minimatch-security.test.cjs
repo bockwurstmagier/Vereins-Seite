@@ -6,7 +6,10 @@ const match = require('../tools/eslint-minimatch-compat.cjs');
 test('legacy ESLint matching calls use patched upstream and preserve glob behaviour', () => {
   const upstream = require('minimatch/package.json');
   assert.equal(upstream.name, 'minimatch');
-  assert.equal(upstream.version, '11.0.4');
+  // Match the exact declared pin and retain the verified minimum security fix.
+  assert.equal(upstream.version, require('../package.json').devDependencies.minimatch);
+  const version = /^11\.0\.(\d+)$/.exec(upstream.version);
+  assert.ok(version && Number(version[1]) >= 14, 'minimatch must be a stable 11.0.x >= 11.0.14');
   for (const [file, pattern, expected, options] of [
     ['app/page.tsx', '**/*.tsx', true], ['app/page.ts', '**/*.tsx', false],
     ['.hidden', '*', false], ['.hidden', '*', true, { dot: true }],
